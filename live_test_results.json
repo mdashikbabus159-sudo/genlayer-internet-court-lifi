@@ -1,0 +1,19 @@
+{
+  "contract": "0x658c98bfc4adEcE1b7cA3d0e4d757358E805875F",
+  "buyer": "0xAB857f85A7D4DE174741CDea9B4b2025EF3105a9",
+  "seller": "0xaaEB2Ce53171dB55e1e0773eDc40b59aBa2Af614",
+  "report_url": "https://raw.githubusercontent.com/mdashikbabus159-sudo/genlayer-internet-court-lifi/main/report-eth-arb.json",
+  "create_tx": "0xe993d6b01b01e972a6a008d4d648ef2a8e7087716ced8f1cddf7ff8027cd5e94",
+  "case_id": 1,
+  "deliver_tx": "0xd3868e6c10eb6ad7765718da9fe1bc7bd4373d31eb2469d627ed5a30a3117fc8",
+  "evaluate_tx": "0x4b1c5f58c2a201e6a7096391492a77e428554129e437e8543e66f5ac3440ade7",
+  "verdict": "DELIVERED",
+  "reason_code": "REPORT_MATCHES_LIFI",
+  "confidence": 3,
+  "appeal_tx": "0x71037b9e3f81ae99f9bd36eb5f8b7f89a8d96e43eea3a307cf1f2274b60860d6",
+  "final_verdict": "DELIVERED",
+  "final_status": "FINAL",
+  "create2_tx": "0x9d8dcae0078631de7ff9a63e32f81c2a6a5213be2639b0e61a342015d0a2d1f6",
+  "expiry_case_id": 2,
+  "expire_tx": "0x30f3f5ae81dc8cba06ee2e0fb5d39a264c84140de9834d072d5fee724327afe4"
+}
