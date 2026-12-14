@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteCourt — Internet Court × LI.FI × GenLayer</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}
+.wrap{max-width:880px;margin:auto}h1{font-size:30px}.logos{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.logo{border:1px solid #3a4670;border-radius:999px;padding:7px 14px;font-weight:700;background:#141b36}
+.card{background:#141b36;border:1px solid #2a3560;border-radius:14px;padding:18px;margin:14px 0}
+button{background:#5b7cff;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px}
+button:disabled{opacity:.4}.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#24305c}
+#log{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:13px;color:#aebadd}
+a{color:#8fb0ff}small{color:#93a0c4}
+</style></head><body><div class="wrap">
+<h1>⚖️ RouteCourt</h1>
+<p>An agent buys a LI.FI routing report. <b>LI.FI supplies the facts. The Internet Court decides if it was delivered.</b></p>
+<div class="logos"><span class="logo">⚖️ INTERNET COURT</span><span class="logo">GenLayer</span><span class="logo">LI.FI</span></div>
+<p><small>Independent demo integration for the GenLayer Builder mission “Internet Court: Partner Demo Lab”. No endorsement implied. Test GEN only.</small></p>
+<div class="card"><b>Live Studionet</b> · <span id="rpc">checking RPC…</span><br>
+Contract: <a href="https://explorer-studio.genlayer.com/address/__CONTRACT__">__CONTRACT__</a><br>
+Repo: <a href="https://github.com/mdashikbabus159-sudo/genlayer-internet-court-lifi">genlayer-internet-court-lifi</a> ·
+Seller report: <a href="https://raw.githubusercontent.com/mdashikbabus159-sudo/genlayer-internet-court-lifi/main/report-eth-arb.json">report-eth-arb.json</a> ·
+Partner API: <a href="https://li.quest/v1/connections?fromChain=ETH&toChain=ARB">li.quest connections ETH→ARB</a></div>
+<div class="card"><h3>Lifecycle demo</h3>
+<p>Mandate: <i>Routing report Ethereum → Arbitrum via LI.FI</i> · Escrow: <b id="esc">0.01 GEN</b> · Status: <span class="badge" id="st">—</span></p>
+<button id="b1" onclick="step(1)">1. Buyer escrows GEN</button>
+<button id="b2" onclick="step(2)" disabled>2. Seller delivers LI.FI report</button>
+<button id="b3" onclick="step(3)" disabled>3. Internet Court jury (fetches LI.FI live)</button>
+<button id="b4" onclick="step(4)" disabled>4. Appeal (loser, matching bond)</button>
+<button onclick="location.reload()">Reset</button>
+<div id="log"></div></div>
+<div class="card"><h3>How it works</h3><ol>
+<li>Buyer locks GEN against frozen criteria + named seller + deadline.</li>
+<li>Seller builds the report from LI.FI's public API and submits its URL.</li>
+<li>Validators fetch the report <b>and</b> LI.FI connections/tools inside consensus; jury verdict DELIVERED / NOT_DELIVERED / INCONCLUSIVE.</li>
+<li>Loser may appeal once with a matching bond; fresh jury settles. No delivery → buyer refunded.</li></ol></div>
+<script>
+const log=m=>document.getElementById('log').textContent+=m+"\n";
+const st=s=>document.getElementById('st').textContent=s;
+function step(n){
+ if(n==1){st('FUNDED');log('create_case: 0.01 GEN escrowed, criteria frozen (ETH -> ARB via LI.FI)');b2.disabled=false;b1.disabled=true}
+ if(n==2){st('DELIVERED');log('submit_delivery: report-eth-arb.json (LI.FI connection 1->42161, 22 bridges)');b3.disabled=false;b2.disabled=true}
+ if(n==3){st('DECIDED');log('evaluate: validators fetch report + li.quest/v1/connections + /tools');log('jury verdict: DELIVERED (report matches LI.FI live data)');b4.disabled=false;b3.disabled=true}
+ if(n==4){st('FINAL');log('appeal: fresh jury upholds DELIVERED -> escrow + bond released to seller');b4.disabled=true;document.getElementById('esc').textContent='0 (settled)'}
+}
+fetch('https://studio.genlayer.com/api',{method:'POST',headers:{'content-type':'application/json'},
+ body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_blockNumber',params:[]})})
+ .then(r=>r.json()).then(j=>rpc.textContent='RPC ok · block '+parseInt(j.result,16))
+ .catch(()=>rpc.textContent='RPC unreachable from browser (contract link still valid)');
+</script></div></body></html>

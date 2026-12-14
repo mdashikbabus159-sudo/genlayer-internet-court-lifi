@@ -1,0 +1,52 @@
+{
+  "title": "LI.FI routing report: Ethereum (ETH, chain 1) -> Arbitrum (ARB, chain 42161)",
+  "partner": "LI.FI",
+  "partner_api": "https://li.quest/v1",
+  "sources": [
+    "https://li.quest/v1/connections?fromChain=ETH&toChain=ARB",
+    "https://li.quest/v1/tools"
+  ],
+  "connection_exists": true,
+  "from_chain_id": 1,
+  "to_chain_id": 42161,
+  "from_token_count": 9135,
+  "to_token_count": 3522,
+  "sample_from_tokens": [
+    "0x0000000000000000000000000000000000000000",
+    "0x888ceA2BBDD5D47a4032cf63668D7525C74af57A",
+    "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2",
+    "0xD849882983F1bA8A3c23B16b65BB0173A7f63b63",
+    "0xad3E3Fc59dff318BecEaAb7D00EB4F68b1EcF195"
+  ],
+  "sample_to_tokens": [
+    "0x0000000000000000000000000000000000000000",
+    "0x1e08Ae9bf59dfc14a28d2f9e61CE4Be007881617",
+    "0x96D41867F4aD572Cae9631Dc6F3a99B7d257f191",
+    "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8",
+    "0x4135582CfcddDa297E4649574776B9d3Ad9c329e"
+  ],
+  "bridges_supporting_eth_to_arb": [
+    "Arbitrum Bridge",
+    "AcrossV4",
+    "CCTP + Celer (Standard)",
+    "CCTP + Celer (Fast)",
+    "Squid",
+    "Mayan (Swift)",
+    "CCTP + Mayan",
+    "StargateV2 (Fast mode)",
+    "Symbiosis",
+    "Glacis",
+    "GasZip",
+    "Relay",
+    "CCTPv2 + Mayan",
+    "Polymer (Fast)",
+    "Polymer (Standard)",
+    "Eco",
+    "NearIntents",
+    "LI.FI Intents",
+    "Paxos Labs Transit",
+    "Layerswap"
+  ],
+  "bridge_count_eth_to_arb": 22,
+  "conclusion": "LI.FI lists a live Ethereum -> Arbitrum connection (chain 1 -> 42161) with 9135 from-tokens and 3522 to-tokens, served by 22 bridges including Arbitrum Bridge, AcrossV4, CCTP + Celer (Standard), CCTP + Celer (Fast), Squid."
+}
