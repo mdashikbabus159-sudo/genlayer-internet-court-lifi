@@ -38,8 +38,8 @@ funds, no LI.FI account, no quote or trade is ever executed.**
 
 ## Live deployment (Studionet, chain 61999)
 
-- Contract: `__CONTRACT__`
-- Explorer: https://explorer-studio.genlayer.com/address/__CONTRACT__
+- Contract: `0x658c98bfc4adEcE1b7cA3d0e4d757358E805875F`
+- Explorer: https://explorer-studio.genlayer.com/address/0x658c98bfc4adEcE1b7cA3d0e4d757358E805875F
 - Demo: https://mdashikbabus159-sudo.github.io/genlayer-internet-court-lifi/
 - Live-test results: [`live_test_results.json`](live_test_results.json)
 

@@ -1,0 +1,7 @@
+{
+  "contract_address": "0x658c98bfc4adEcE1b7cA3d0e4d757358E805875F",
+  "deploy_tx": "0xd7a59afacdef03169be360c8756c15a44324b7bbbc586e627d0eae49a56eaf54",
+  "chain_id": 61999,
+  "deployer": "0xAB857f85A7D4DE174741CDea9B4b2025EF3105a9",
+  "min_escrow_wei": "10000000000000000"
+}
